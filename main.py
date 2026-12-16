@@ -19,5 +19,13 @@ def main() -> None:
     print("\nBraki danych po czyszczeniu:")
     print(df.isna().sum())
 
+    print("\nTyp wartości w genres:", type(df["genres"].iloc[0]))
+    print("Przykład:", df["genres"].iloc[0])
+
+    print("\nPuste listy gatunków:", (df["genres"].str.len() == 0).sum())
+    print("Puste listy krajów:  ", (df["production_countries"].str.len() == 0).sum())
+    print("Runtime jako NaN:    ", df["runtime"].isna().sum())
+    print("Rozmiar po czyszczeniu:", df.shape)
+
 if __name__ == "__main__":
     main()
